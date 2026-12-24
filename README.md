@@ -34,6 +34,7 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 | `index.html` | Toda la aplicación |
 | `mundo.json` | Contornos de los países |
 | `detalle.csv` | Costas detalladas, para el zoom |
+| `sw.js` | Permite abrir la app sin conexión |
 | `ciudades.csv` | Nombres y coordenadas de ciudades |
 | `librerias/` | zip.js, exifr y las tipografías Overpass, Instrument Sans y Bricolage Grotesque, con sus licencias |
 
