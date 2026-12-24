@@ -67,7 +67,7 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
 <span id="hint" role="status" popover="manual"></span><div id="scrim"></div>
 
 <style>
-#load{padding-bottom:12px}#card{display:grid;gap:4px;padding:0 10px}#card>*{margin:0}#card.on{outline:2px dashed var(--red);outline-offset:-4px;border-radius:12px}#card>:not(.op,.ops){margin-inline:8px}
+#load{padding-bottom:12px}#card{display:grid;gap:4px;padding:0 10px}#card>*{margin:0}.ini #ini,.ini #hereb,.ini #pend.solo{order:-1}.ini #mplaceb{display:none}#ini{font-size:14px;color:var(--mut)}#card.on{outline:2px dashed var(--red);outline-offset:-4px;border-radius:12px}#card>:not(.op,.ops){margin-inline:8px}
 #ed .file input,#card .file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .op{position:relative;width:100%;min-height:58px;padding:7px 14px;border-radius:12px;background:none;justify-content:flex-start;text-align:left;gap:14px}.op .d{display:block;font-size:13px;font-weight:400;color:var(--mut)}.op.main .d{color:inherit}.op .ib>span{display:grid;line-height:1.3}.op .ib{gap:14px}.ops{display:flex;align-items:center}.ops .op{flex:1}@media(hover:hover){.op:not(.main):hover{background:var(--btn)}}
 #priv{font-size:13px;color:var(--mut);padding:6px 0}#priv summary,#copyd summary,#gd summary,#cd summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:600;min-height:40px}#priv summary::-webkit-details-marker,#copyd summary::-webkit-details-marker,#gd summary::-webkit-details-marker,#cd summary::-webkit-details-marker{display:none}#priv summary::after,#copyd summary::after,#gd summary::after,#cd summary::after{content:"";flex:none;margin-left:auto;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;transition:transform .2s}details[open]>summary::after{transform:rotate(180deg)}#priv svg{width:18px;height:18px;fill:currentColor;fill-rule:evenodd;flex:none}#priv p{margin:4px 0 0}
@@ -78,7 +78,8 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
 #tray [aria-pressed=true],#egrid [aria-pressed=true]{outline:3px solid var(--red);outline-offset:-1px;background:var(--hit);color:#10333d}
 #res,#eres{display:grid;gap:4px}#res button,#eres button{justify-content:flex-start;text-align:left;font-weight:400}#res button b,#eres button b{margin-right:6px}#res button[aria-pressed=true],#eres button[aria-pressed=true]{background:var(--hit);color:#10333d}
 </style>
-<section id="load" class="sheet"><header><h2>Añadir al viaje</h2><button id="ax" class="t" type="button"></button></header><div id="card">
+<section id="load" class="sheet"><header><h2 id="lt">Añadir al viaje</h2><button id="ax" class="t" type="button"></button></header><div id="card">
+ <p id="ini" hidden>¿Dónde empieza el viaje? Usa tu ubicación, busca el lugar o carga las fotos.</p>
  <button id="hereb" class="op main" type="button" hidden></button>
  <label class="file op" id="picsl"><input id="pics" type="file" multiple accept="image/*"></label>
  <div class="ops"><label class="file op" id="filesl" data-n="Archivo .zip"><input id="files" type="file" multiple accept=".zip,.json,application/zip,application/json"></label><label class="file t" id="dirl"><input id="dir" type="file" webkitdirectory multiple></label></div>
@@ -89,7 +90,7 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
   <p style="margin:0;font-size:14px">Para un punto exacto, como un museo o una playa: mantenlo pulsado en Google Maps, copia las coordenadas y pégalas aquí.</p>
   <label class="f">Nombre en el mapa (opcional)<input id="mname" type="text" maxlength="60"></label></div>
   <label class="f" id="mdl"><span id="mdt">Fecha y hora</span><input id="mdate" type="datetime-local"></label>
-  <button class="main">Añadir</button></form></div></div>
+  <button class="main" id="mgo">Añadir</button></form></div></div>
  <p id="mmsg" role="status" hidden></p>
  <label class="f" id="tripl" hidden>Viaje o álbum<select id="trip"></select></label>
  <details id="tip" hidden><summary>¿Las fotos llegan sin ubicación?</summary><p></p></details>
@@ -114,7 +115,7 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
 
 <style>
 #menu{width:min(480px,100vw - 20px);max-height:calc(100dvh - 20px);border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:0 16px 16px}#menu::backdrop{background:#061a20b3}#menu>header{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;margin:0 -10px 4px 0;padding:8px 0 4px}#menu>header>div{flex:1}#menu>header h2{font-size:18px}#ms{margin:0;font-size:13px;color:var(--mut)}
-#copy .file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}#copy{margin:0 -10px 10px;display:grid}#menu .op{min-height:56px;padding:6px 10px}#demo{color:var(--red)}#copyn{font-size:14px;margin:0 10px 8px;padding:8px 12px;border-radius:10px;background:var(--btn)}#copyn:empty{display:none}#imp{margin:0 10px 8px}
+#copy .file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}#copy{margin:0 -10px 10px;display:grid}#menu .op{min-height:56px;padding:6px 10px}#demo{color:var(--red)}#newc{margin:0 10px 8px;padding:10px 12px 12px;border-radius:10px;background:var(--btn);font-size:14px}#newc p{margin:0 0 10px}#newc .row{flex-wrap:nowrap}#newc button{flex:1;padding-inline:8px;white-space:nowrap}#news{background:var(--bg)}#copyn{font-size:14px;margin:0 10px 8px;padding:8px 12px;border-radius:10px;background:var(--btn)}#copyn:empty{display:none}#imp{margin:0 10px 8px}
 #gd{border-top:1px solid var(--rule)}#gd ol{margin:0 0 10px;padding-left:22px;display:grid;gap:10px}#gd li::marker{color:var(--red);font-weight:800}#gd h3{font-size:14px}#gd p{margin:2px 0 0;font-size:13px;color:var(--mut)}#gd a,#cr a{color:inherit}
 #cd{border-top:1px solid var(--rule)}#cr{font-size:12px;color:var(--mut);margin:0 0 8px}
 #dia{position:relative;max-width:760px;margin:auto;padding:20px 14px 28px;display:grid;gap:18px;font-family:"Instrument Sans",Overpass,sans-serif}#dia::before{content:"";position:absolute;left:25px;top:32px;bottom:60px;width:2px;background:#c3d3d4}#dia section{display:grid;gap:10px;position:relative}
@@ -125,7 +126,9 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
 </style>
 <section id="dia" hidden></section>
 <dialog id="menu" aria-labelledby="mt"><header><div><h2 id="mt">Opciones</h2><p id="ms"></p></div><button id="mx" class="t" type="button"></button></header>
- <div id="copy"><button id="texp" class="op" type="button" hidden></button><label class="file op" id="topl"><input id="topen" type="file" accept=".json,application/json"></label>
+ <div id="copy"><button id="newt" class="op" type="button"></button>
+  <div id="newc" hidden><p>El viaje actual se quitará de la app. Si quieres conservarlo, guarda antes una copia, que lleva las fotos en pequeño. Tu galería no se toca.</p><div class="row"><button id="news" type="button">Guardar copia</button><button id="newok" type="button" class="main">Empezar</button></div></div>
+  <button id="texp" class="op" type="button" hidden></button><label class="file op" id="topl"><input id="topen" type="file" accept=".json,application/json"></label>
   <p id="copyn" role="status"></p><div class="row" id="imp" hidden><button id="impok" type="button" class="main">Reemplazar</button><button id="impno" type="button"></button></div>
   <div id="shr" hidden><button type="button" class="op" id="shb"></button><ul id="shl"></ul></div>
   <button id="reload" class="op" type="button" hidden></button><button id="demo" class="op" type="button" hidden></button></div>
@@ -209,7 +212,7 @@ Object.assign(IC,{reload:'<path class="ln" d="M20 12a8 8 0 1 1-2.500-5.800M20 3.
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 /* botón con silueta: contenido corto y nombre completo para lectores y pulsación larga */
 function ib(b,icon,txt,name){if(typeof b=='string')b=$(b);let q=b.querySelector('.ib');if(!q){q=E('span',{className:'ib'});b.prepend(q)}q.innerHTML=icon?(icon[0]=='<'?icon:ico(icon)):'';if(txt)q.append(E('span',{textContent:txt}));b.dataset.n=b.title=name;(b.querySelector('input')||b).setAttribute('aria-label',name);return b}
-const VER='24 dic, 12:25',op=(id,ic,a,d)=>{ib(id,ic,a,a);$(id).querySelector('.ib>span').append(E('span',{className:'d',textContent:d}));$(id).removeAttribute('data-n')},delUI=()=>op('demo','trash','Borrar todo','Vacía la app; tu galería no se toca');delUI();op('picsl','photo','Fotos del teléfono','Lee la fecha y el lugar de cada una');op('filesl','folder','Archivo .zip','La forma fiable de conservar la ubicación');op('hereb','here','Estoy aquí','Crea una parada donde estás ahora');ib('ax','x','','Cerrar');ib('mx','x','','Cerrar');ib('mb','menu','','Guardar, abrir, borrar y ayuda');ib('shq','share','','Compartir el viaje con PIN');ib('tune','tune','','Ajustes de las paradas');ib('ladd','plus','Añadir una parada','Añadir una parada');ib('eoff','trash','Quitar parada','Quitar parada');ib('clipx','x','','Cerrar el video');$('reco').dataset.n=$('reco').title='Grabar video';$('reco').setAttribute('aria-label','Grabar video');for(const b of $('nav').children)b.insertAdjacentHTML('afterbegin',ico({mapa:'map',paradas:'list',anadir:'add'}[b.dataset.go]));
+const VER='24 dic, 12:36',op=(id,ic,a,d)=>{ib(id,ic,a,a);$(id).querySelector('.ib>span').append(E('span',{className:'d',textContent:d}));$(id).removeAttribute('data-n')},delUI=()=>op('demo','trash','Borrar todo','Vacía la app; tu galería no se toca');delUI();op('newt','add','Nuevo viaje','Empieza de cero con una parada de inicio');op('picsl','photo','Fotos del teléfono','Lee la fecha y el lugar de cada una');op('filesl','folder','Archivo .zip','La forma fiable de conservar la ubicación');op('hereb','here','Estoy aquí','Crea una parada donde estás ahora');ib('ax','x','','Cerrar');ib('mx','x','','Cerrar');ib('mb','menu','','Guardar, abrir, borrar y ayuda');ib('shq','share','','Compartir el viaje con PIN');ib('tune','tune','','Ajustes de las paradas');ib('ladd','plus','Añadir una parada','Añadir una parada');ib('eoff','trash','Quitar parada','Quitar parada');ib('clipx','x','','Cerrar el video');$('reco').dataset.n=$('reco').title='Grabar video';$('reco').setAttribute('aria-label','Grabar video');for(const b of $('nav').children)b.insertAdjacentHTML('afterbegin',ico({mapa:'map',paradas:'list',anadir:'add'}[b.dataset.go]));
 ib('dirl','folder','','Elegir carpeta');ib('delp','trash','','Descartar selección');ib('undo','undo','','Deshacer');ib('eaddl','photo','+','Añadir fotos aquí');ib('esee','pin','','Ver en el mapa');ib('ecancel','x','','Cancelar');ib('mvx','x','','Cancelar');ib('impno','x','','Cancelar');ib('hx','x','','Cancelar');ib('hpl','photo','Con fotos','Crear la parada con fotos');op('shb','share','Compartir con PIN','Un enlace solo para ver el viaje');ib('ged','edit','','Editar esta parada');ib('gx','x','','Cerrar');ib('sx','x','','Cerrar');ib('sp','prev','','Foto anterior');ib('sq','next','','Foto siguiente');ib('sa','play','','Pasar solas');ib('egal','grid','','Ver las fotos');op('texp','down','Guardar','Descarga una copia del viaje en un archivo');op('topl','up','Abrir','Recupera una copia guardada');op('reload','reload','Recargar la web',VER?'Versión del '+VER:'Busca la última versión');ib('mvback','undo','Devolver','Devolver a su parada original');
 {let tm=0,at=0,sx=0,sy=0;const off=()=>{clearTimeout(tm);tm=0};
  addEventListener('pointerdown',e=>{const b=e.target.closest?.('[data-n]');off();if(!b||b.disabled)return;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{tm=0;at=performance.now();document.getElementById('bub')?.remove();const k=E('div',{id:'bub',textContent:b.dataset.n});(b.closest('dialog')||document.body).append(k);const r=b.getBoundingClientRect(),w=k.offsetWidth,h=k.offsetHeight;k.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';k.style.top=(r.top-h-8>4?r.top-h-8:r.bottom+8)+'px';setTimeout(()=>k.remove(),1700)},450)},true);
@@ -237,7 +240,7 @@ const wide=matchMedia('(min-width:700px)'),dlgOff=()=>{if($('menu').open)$('menu
 function tab(x){if(RO)return;cw?.destroy();cw=null;if(x!='mapa'&&!wide.matches&&window.CloseWatcher){cw=new CloseWatcher;cw.onclose=()=>{cw=null;tab('mapa')}}if(x!=tabs[0])tabs=[x,tabs[0]];document.body.dataset.tab=x;for(const b of $('nav').children)b.dataset.go==x?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
 const goMap=()=>{dlgOff();RO?$('map').scrollIntoView({block:'center'}):tab('mapa')};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.go!='mapa'&&!wide.matches)play(false);tab(b.dataset.go)}};$('ax').onclick=$('scrim').onclick=()=>tab(tabs[1]&&tabs[1]!='anadir'?tabs[1]:'mapa');$('ladd').onclick=()=>tab('anadir');
-const keep=v=>{try{v?sessionStorage.setItem('menu',v):sessionStorage.removeItem('menu')}catch{}},openMenu=()=>{play(false);$('menu').showModal();$('menu').scrollTop=0;keep(1);if(shStale())shList()};$('mb').onclick=openMenu;$('menu').onclose=()=>keep(0);
+const keep=v=>{try{v?sessionStorage.setItem('menu',v):sessionStorage.removeItem('menu')}catch{}},openMenu=()=>{play(false);$('menu').showModal();$('menu').scrollTop=0;keep(1);if(shStale())shList()};$('mb').onclick=()=>{$('newc').hidden=true;openMenu()};$('menu').onclose=()=>keep(0);
 /* recarga sin perder nada: antes guarda el viaje y comprueba que hay conexión */
 $('reload').onclick=async()=>{const b=$('reload');b.disabled=true;cnote('Recargando…');try{await Promise.race([fetch(location.pathname+'?r='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok)throw 0}),new Promise((_,n)=>setTimeout(n,8000))])}catch{cnote('Sin conexión. No se ha recargado para no perder esta página.');b.disabled=false;return}
  try{await Promise.race([saveNow(),new Promise(r=>setTimeout(r,4000))])}catch{}keep(2);location.reload()};$('mx').onclick=dlgOff;$('menu').onclick=e=>{if(e.target==$('menu'))dlgOff()};$('shq').onclick=()=>$('shb').click();
@@ -378,8 +381,8 @@ function route(){segs=[];total=0;let x=0;stops.forEach((s,i)=>{s.y=my(s.lat);if(
  const many=stops.length>25?25/stops.length:1;T=T0=stops.length>1?(stops.some((s,i)=>segs[i]?.d<60)?2.6:1.6):0;if(segs.some(g=>g.d<150))detail();stops.forEach((s,i)=>{s.t0=T;T+=(s.pick.length?2.4:1.3)*Math.max(.35,many);s.t1=T;const g=segs[i];if(g){g.t0=T;T+=g.pick.length*1.7*Math.max(.6,many)+((g.mode=='avion'?1.1:2.2)+(street&&g.d>60?1.4:0)+(g.road?g.d>20?1.6:.6:0))*Math.max(.5,many)+(Math.min(2.6,Math.sqrt(g.d)/38))*Math.max(.5,many);g.t1=T}});T+=3.2;
  const bx=stops.length?[Math.min(...stops.map(s=>s.x),...segs.map(s=>s.box[0])),Math.min(...stops.map(s=>s.y),...segs.map(s=>s.box[1])),Math.max(...stops.map(s=>s.x),...segs.map(s=>s.box[2])),Math.max(...stops.map(s=>s.y),...segs.map(s=>s.box[3]))]:[0,.15,1,.75];overview=bx;
  const nc=new Set(stops.map(s=>s.cc).filter(Boolean)).size,n=(v,a,b)=>v.toLocaleString('es')+' '+(v==1?a:b);
- $('sum').textContent=stops.length?`${demo?'Ejemplo: ':''}${n(stops.length,'parada','paradas')}, ${n(nc,'país','países')}, ${kmt(total)}`:'No quedan paradas: baja el mínimo o deshaz';
- if(!demo&&stops.length){const A=new Date(Math.min(...stops.map(s=>s.la))),B=new Date(Math.max(...stops.map(s=>s.lb))),days=Math.floor(B/DAY)-Math.floor(A/DAY)+1;$('title').textContent=sel.startsWith('a:')?sel.slice(2):`Mi viaje, ${fd(A,{year:'numeric'})} (${days==1?'1 día':days+' días'})`}
+ $('sum').textContent=stops.length?`${demo?'Ejemplo: ':''}${n(stops.length,'parada','paradas')}, ${n(nc,'país','países')}, ${kmt(total)}`:photos.length||demo?'No quedan paradas: baja el mínimo o deshaz':'Añade la parada de inicio';
+if(!demo&&stops.length){const A=new Date(Math.min(...stops.map(s=>s.la))),B=new Date(Math.max(...stops.map(s=>s.lb))),days=Math.floor(B/DAY)-Math.floor(A/DAY)+1;$('title').textContent=sel.startsWith('a:')?sel.slice(2):`Mi viaje, ${fd(A,{year:'numeric'})} (${days==1?'1 día':days+' días'})`}
  else $('title').textContent='Vuelta al mundo en 25 días';
  if(RO)$('title').textContent=roTitle;t=Math.min(t,T);seek();askRoads()}
 
@@ -437,7 +440,7 @@ function list(){$('stops').replaceChildren(...stops.map((s,i)=>{const li=E('li')
  const twin=stops.slice(0,i).find(q=>q.name==s.name&&q.cc==s.cc);if(twin&&!(i==stops.length-1&&twin==stops[0]))r.append(ib(E('button',{onclick(){join(s,twin)}}),'link','',`Unir con ${s.name} del ${fd(twin.la)}`));
  li.append(op,r);return li}));
  mkCar();if(RO)diary();$('lh').textContent=stops.length==1?'1 parada':stops.length+' paradas';fillLegs('mleg',demo?[]:legsOf(),'En un lugar');$('mleg').onchange();
- saveUI();$('demoNote').hidden=!demo;$('ground').value=edit.ground||'coche'}
+ saveUI();iniUI();$('demoNote').hidden=!demo;$('ground').value=edit.ground||'coche'}
 $('ground').append(...MAIN.map(k=>E('option',{value:k,textContent:V[k].n[0].toUpperCase()+V[k].n.slice(1)})));
 dd($('ground'),veh);
 $('ground').onchange=()=>{mark();edit.ground=$('ground').value;for(const g of segs)if(LAND.includes(g.mode))delete edit.modes[g.b.key],g.d>500&&(edit.modes[g.b.key]='tierra');route();list();thumbs();save()};
@@ -573,7 +576,7 @@ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){$('reco').
 /* textos de ayuda: abiertos hasta que se han visto una vez; en las visitas siguientes, plegados */
 const shown={};function first(id,key){if(shown[id]===key)return;shown[id]=key;const d=$(id),k='visto-'+key;let seen=false;try{seen=!!localStorage.getItem(k)}catch{}d.open=!seen;if(seen)return;let tm=0;const p=d.querySelector('p'),mark=()=>{io.disconnect();clearTimeout(tm);try{localStorage.setItem(k,'1')}catch{}},io=new IntersectionObserver(e=>{clearTimeout(tm);if(shown[id]!==key){io.disconnect();return}if(e.at(-1).isIntersecting)tm=setTimeout(mark,1500)},{threshold:.6});io.observe(p)}
 first('priv','privacidad');
-const own0=!window.claude,canSave=()=>own0||!!dl,saveUI=()=>{$('reload').hidden=!own0;$('shn').hidden=!SHARE||!own0;$('shr').hidden=!SHARE||!own0||RO||demo&&!sharedN;$('shq').hidden=$('shr').hidden||demo;$('texp').hidden=demo||!canSave();$('copyn').textContent='';$('ms').textContent=$('title').textContent+(demo?' (ejemplo)':'')};
+const own0=!window.claude,canSave=()=>own0||!!dl,saveUI=()=>{$('reload').hidden=!own0;$('shn').hidden=!SHARE||!own0;$('shr').hidden=!SHARE||!own0||RO||(demo||!photos.length)&&!sharedN;$('shb').hidden=demo||!photos.length;$('shq').hidden=$('shr').hidden||demo||!photos.length;$('texp').hidden=demo||!photos.length||!canSave();$('copyn').textContent='';$('ms').textContent=$('title').textContent+(demo?' (ejemplo)':'')};
 window.claude?.use?.('downloads').then(d=>{dl=d;saveUI()}).catch(()=>{});
 async function saveFile(filename,data){if(dl)return dl.save({filename,data});if(!own0)throw{code:'unavailable'};const u=URL.createObjectURL(data),a=E('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 const saveErr=e=>e?.code=='declined'?'No se guardó. Puedes volver a intentarlo.':e?.code=='host_unavailable'?'La app de Claude de este teléfono no permite guardar archivos. Actualízala y vuelve a intentarlo.':e?.code=='rate_limited'?'Espera unos segundos y vuelve a intentarlo.':'No se pudo guardar el archivo. Vuelve a intentarlo.';
@@ -622,10 +625,10 @@ $('mform').onsubmit=e=>{e.preventDefault();const say=x=>{$('msg').hidden=true;no
  const on=pending.filter(p=>p.on),dv=$('mdate').value?Date.parse($('mdate').value+'Z'):null;if((!on.length||on.some(p=>(p.t??p.lt)==null))&&dv==null&&!(spot.stop&&on.length)){say('Indica la fecha para saber en qué orden va.');$('mdate').focus();return}
  const own1=on.length?spot.stop:null,off=Math.round(spot.lon/15)*36e5,nm=$('mname').value.trim()||spot.place,base={lat:spot.lat,lon:spot.lon,man:1,...(own1?{nol:1,join:idp(own1.ph.find(p=>!p.join)||own1.ph[0])}:nm?{place:nm}:{}),albums:sel.startsWith('a:')?[sel.slice(2)]:[]};
  const add=on.length?on.map((p,i)=>({...base,name:p.name,pk:p.name+'|'+(p.t??p.lt??''),t:p.t??(p.lt??(dv??+own1.b)+(i+1)*1e3)-off,src:p.src,blob:p.blob,img:p.img,bad:p.bad})):[{...base,name:'lugar'+Date.now(),t:dv-off,np:1}];
- solo=false;const was=demo;own([...(demo?[]:photos),...add]);if(was)sel='';pending=pending.filter(p=>!p.on);
+ solo=false;const was=demo,ini=blank();own([...(demo?[]:photos),...add]);if(was)sel='';pending=pending.filter(p=>!p.on);
  if(sel.startsWith('t:')&&!own1){const[a,b]=sel.slice(2).split('_').map(Number);sel=`t:${Math.min(a,...add.map(p=>p.t))}_${Math.max(b,...add.map(p=>p.t))}`}
  options();build();tray();develop();play(false);const s=stops.find(s=>s.ph.includes(add[0]));if(s){t=Math.min(s.t0+1.2,s.t1);seek()}
- say(`Añadido: ${s?.name||nm||'lugar'}. ${stops.length<2?'Añade otro lugar para ver el trayecto.':'Ya forma parte de la ruta.'}`);$('mq').value=$('mname').value=$('mdate').value='';find();near2()};
+ say(`Añadido: ${s?.name||nm||'lugar'}. ${stops.length<2?'Añade otro lugar para ver el trayecto.':'Ya forma parte de la ruta.'}`);$('mq').value=$('mname').value=$('mdate').value='';find();if(ini){note('');goMap();hint(`Viaje empezado en ${s?.name||nm}`)}else near2()};
 function near2(){requestAnimationFrame(()=>$('mmsg').scrollIntoView({block:'nearest'}))}
 
 /* ---------- editar fotos ya añadidas ---------- */
@@ -749,7 +752,15 @@ if(/Android/i.test(navigator.userAgent)){$('tip').hidden=false;$('tip').lastChil
 else if(/iPhone|iPad/i.test(navigator.userAgent)){$('tip').hidden=false;$('tip').lastChild.textContent='En iPhone, al elegir las fotos toca Opciones y deja activada la ubicación.'}
 $('pics').onchange=e=>{load(e.target.files,true).then(()=>e.target.value='')};$('files').onchange=e=>{load(e.target.files).then(()=>e.target.value='')};$('dir').onchange=e=>{load(e.target.files).then(()=>e.target.value='')};if(!('webkitdirectory'in E('input'))||matchMedia('(pointer:coarse)').matches)$('dirl').hidden=true;
 const D=$('card');D.ondragover=e=>{e.preventDefault();D.classList.add('on')};D.ondragleave=()=>D.classList.remove('on');D.ondrop=e=>{e.preventDefault();D.classList.remove('on');load(e.dataTransfer.files)};
-let sure=0;$('demo').onclick=()=>{if(!sure){op('demo','trash','¿Seguro? Toca otra vez','No se puede deshacer');sure=setTimeout(()=>{sure=0;delUI();saveUI()},4000);return}clearTimeout(sure);sure=0;delUI();bigs=new Set;urls.forEach(u=>URL.revokeObjectURL(u));urls.clear();idb('readwrite',s=>s.clear(),'f').catch(()=>{});pending=[];tray();photos=sample();demo=true;sel='all';edit={names:{},modes:{},off:{}};undo=[];$('undo').disabled=true;t=0;$('demo').hidden=true;$('msg').textContent='Datos borrados de este navegador.';$('msg').hidden=false;note('');options();build()};
+/* quita el viaje: deja el ejemplo o un viaje vacío */
+function wipe(ex){play(false);bigs=new Set;urls.forEach(u=>URL.revokeObjectURL(u));urls.clear();idb('readwrite',s=>s.clear(),'f').catch(()=>{});pending=[];solo=false;tray();photos=ex?sample():[];demo=ex;sel='all';edit={names:{},modes:{},off:{}};undo=[];$('undo').disabled=true;t=0;free=null;freeUI();$('demo').hidden=true;$('msg').hidden=true;note('');options();build();t=0;seek()}
+/* viaje nuevo: pide la parada de inicio */
+const blank=()=>!demo&&!photos.length&&!RO;let iniOn=false;
+function iniUI(){const b=blank();if(b)$('title').textContent=$('ms').textContent='Viaje nuevo';if(b==iniOn)return;iniOn=b;$('card').classList.toggle('ini',b);$('ini').hidden=!b;$('lt').textContent=b?'Parada de inicio':'Añadir al viaje';$('mgo').textContent=b?'Crear parada de inicio':'Añadir';solo=b&&!pending.length;const n=new Date;$('mdate').value=b?new Date(+n-n.getTimezoneOffset()*6e4).toISOString().slice(0,16):'';need()}
+function newTrip(){$('newc').hidden=true;wipe(false);dlgOff();tab('anadir');$('load').scrollTop=0}
+$('newt').onclick=()=>{if(demo||blank()){newTrip();return}$('newc').hidden=!$('newc').hidden;$('news').hidden=!canSave();cnote('')};
+$('newok').onclick=newTrip;$('news').onclick=async()=>{const b=$('news');b.disabled=true;await $('texp').onclick();b.disabled=false};
+let sure=0;$('demo').onclick=()=>{if(!sure){op('demo','trash','¿Seguro? Toca otra vez','No se puede deshacer');sure=setTimeout(()=>{sure=0;delUI();saveUI()},4000);return}clearTimeout(sure);sure=0;delUI();wipe(true);$('msg').textContent='Datos borrados de este navegador.';$('msg').hidden=false};
 
 /* ---------- galería y diapositivas ---------- */
 const real=s=>s.ph.filter(p=>!p.np),urls=new Map;let gs=null,seq=[],si=0,slT=0,gjob=0,sjob=0;
@@ -862,12 +873,12 @@ let sv;const saveNow=()=>{clearTimeout(sv);return idb('readwrite',s=>s.put({v:2,
 (async()=>{colors();photos=sample();
  try{const[w,c]=await Promise.all([fetch('mundo.json').then(r=>r.json()),fetch('ciudades.csv').then(r=>r.text())]);world=w.map(o=>({...o,p:new Path2D(o.d)}));
   c.split('\n').slice(1).forEach((l,i)=>{const[name,cc,a,b]=l.split(';'),o={name,cc,lat:+a,lon:+b,i},k=Math.floor(o.lat)+','+Math.floor(o.lon);(grid.get(k)||grid.set(k,[]).get(k)).push(o)})}catch{$('sum').textContent='No se pudo cargar el mapa. Recarga la página.';return}
- if(VIEW)await gate();else try{const s=await Promise.race([idb('readonly',s=>s.get('v')),new Promise(r=>setTimeout(r,1500))]);if(s){edit=s.edit;pending=s.pending||[];['rad','min','cam','speed','shape'].forEach((i,j)=>$(i).value=s.ui[j]??$(i).value);if(!s.v)$('rad').value='auto';paintBtns();if(!s.demo&&s.photos?.length){photos=s.photos;demo=false;sel=s.sel;$('demo').hidden=false;$('msg').textContent=`${photos.length.toLocaleString('es')} fotos recordadas en este navegador.`;$('msg').hidden=false}}}catch{}
+ if(VIEW)await gate();else try{const s=await Promise.race([idb('readonly',s=>s.get('v')),new Promise(r=>setTimeout(r,1500))]);if(s){edit=s.edit;pending=s.pending||[];['rad','min','cam','speed','shape'].forEach((i,j)=>$(i).value=s.ui[j]??$(i).value);if(!s.v)$('rad').value='auto';paintBtns();if(!s.demo&&s.photos){photos=s.photos;demo=false;sel=s.sel;$('demo').hidden=!photos.length;$('msg').textContent=`${photos.length.toLocaleString('es')} fotos recordadas en este navegador.`;$('msg').hidden=!photos.length}}}catch{}
  if(!RO)try{const K=await Promise.race([idb('readonly',s=>s.getAllKeys(),'f'),new Promise(r=>setTimeout(()=>r([]),1500))]),ok=new Set(photos.map(idp));bigs=new Set((K||[]).filter(k=>ok.has(k)));if(!demo)for(const k of K||[])if(!ok.has(k))idb('readwrite',s=>s.delete(k),'f').catch(()=>{})}catch{}
  if(!window.claude&&!RO)try{const R=await Promise.race([idb('readonly',s=>s.get('r')),new Promise(r=>setTimeout(r,1000))]);for(const[k,v]of R||[])RC.set(k,v)}catch{}
  try{await Promise.race([document.fonts.load('800 20px Overpass'),new Promise(r=>setTimeout(r,1500))])}catch{}
  if(SHARE&&own0&&!RO)idb('readonly',s=>s.get('sh')).then(x=>{if(x)shd=x;shList()}).catch(()=>{});
- options();build();tray();let back=0;if(!RO&&own0)try{back=sessionStorage.getItem('menu')}catch{}if(back){t=T;seek();openMenu();$('menu').tabIndex=-1;$('menu').focus();if(back==2)hint('Web recargada');}else if(still){t=T;seek()}else play(true);
+ options();build();tray();if(blank())tab('anadir');let back=0;if(!RO&&own0)try{back=sessionStorage.getItem('menu')}catch{}if(back){t=T;seek();openMenu();$('menu').tabIndex=-1;$('menu').focus();if(back==2)hint('Web recargada');}else if(still){t=T;seek()}else play(true);
  const ro=new ResizeObserver(()=>draw());ro.observe(cv);const re=()=>{colors();draw()};new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re)})();
 }
 </script></body></html>
