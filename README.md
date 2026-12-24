@@ -10,7 +10,7 @@ Mapa animado de viajes: convierte las fotos de un viaje en una ruta animada sobr
 - Admite fotos hechas durante un trayecto y lugares sin fotos.
 - Graba el resultado en video horizontal o vertical.
 
-Las fotos y ubicaciones se procesan en el navegador y no se envían a ningún servidor. La página solo carga de fuera la tipografía, desde Google Fonts.
+**Privacidad:** las fotos, fechas y ubicaciones se procesan y se guardan solo en el navegador de cada persona. No se envían a ningún servidor, y la página no carga nada de otros sitios.
 
 ## Usarla
 
@@ -32,7 +32,7 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 | `mundo.json` | Contornos de los países |
 | `detalle.csv` | Costas detalladas, para el zoom |
 | `ciudades.csv` | Nombres y coordenadas de ciudades |
-| `librerias/` | zip.js y exifr, con sus licencias |
+| `librerias/` | zip.js, exifr y la tipografía Overpass, con sus licencias |
 
 ## Copias de viajes
 
