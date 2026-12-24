@@ -37,7 +37,7 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 
 ## Copias de viajes
 
-**Guardar viaje** descarga `mi-viaje.json`, que contiene fotos en pequeño y ubicaciones. No lo subas a este repositorio; está excluido en `.gitignore`.
+**Guardar** descarga `mi-viaje.json`, que contiene fotos en pequeño y ubicaciones. No lo subas a este repositorio; está excluido en `.gitignore`.
 
 ## Créditos
 
