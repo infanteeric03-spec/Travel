@@ -8,10 +8,10 @@ Mapa animado de viajes: convierte las fotos de un viaje en una ruta animada sobr
 - Agrupa las fotos en paradas, pone nombre a cada ciudad y dibuja el recorrido.
 - Permite corregir fechas, lugares y transporte, unir paradas y mover, añadir o eliminar fotos.
 - Admite fotos hechas durante un trayecto y lugares sin fotos.
-- Muestra opcionalmente un mapa de calles al acercarse a las paradas.
+- Opcionalmente, el vehículo sigue la carretera real entre paradas, con o sin calles de fondo.
 - Graba el resultado en video horizontal o vertical.
 
-**Privacidad:** las fotos, fechas y ubicaciones se procesan y se guardan solo en el navegador de cada persona. No se envían a ningún servidor. La página no carga nada de otros sitios, salvo que se active el mapa de calles: entonces OpenStreetMap recibe qué zonas se muestran, pero nunca las fotos.
+**Privacidad:** las fotos, fechas y ubicaciones se procesan y se guardan solo en el navegador de cada persona. No se envían a ningún servidor. La página no carga nada de otros sitios, salvo que se elija ver los trayectos por carretera: entonces se envían las coordenadas aproximadas de las paradas al servicio de rutas de FOSSGIS, que las guarda en su registro, y, con las calles de fondo, OpenStreetMap recibe qué zonas se muestran. Las fotos nunca se envían.
 
 ## Usarla
 
@@ -42,5 +42,7 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 ## Créditos
 
 Mapa de calles: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), según su [política de uso de teselas](https://operations.osmfoundation.org/policies/tiles/). La dirección del servicio está en la constante `TILES` de `index.html`.
+
+Rutas por carretera: [OSRM](https://project-osrm.org) en el servidor de [FOSSGIS](https://routing.openstreetmap.de/about.html), con datos ODbL. Admite como máximo una petición por segundo y no permite un uso intensivo; la app respeta ese ritmo y guarda cada ruta. La dirección está en la constante `ROUTER`.
 
 Mapas de [Natural Earth](https://www.naturalearthdata.com). Ciudades de [GeoNames](https://www.geonames.org), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
