@@ -93,7 +93,7 @@ label.f{display:grid;gap:2px;font-size:14px;font-weight:600}
 <section class="band"><div class="in"><div class="row" style="justify-content:space-between"><h2>Paradas</h2>
  <div class="row"><label class="f">Agrupar fotos a menos de<select id="rad"><option value="auto" selected>Automático</option><option value="0.2">200 m</option><option value="1">1 km</option><option value="5">5 km</option><option value="15">15 km</option><option value="30">30 km</option><option value="80">80 km</option></select></label>
  <label class="f">Mínimo por parada<select id="min"><option value="1">1 foto</option><option value="3">3 fotos</option><option value="8">8 fotos</option></select></label>
- <label class="f">Vehículo por tierra<select id="ground"></select></label>
+ <label class="f">Vehículo principal<select id="ground"></select></label>
  <button id="undo" style="align-self:end" disabled></button></div></div>
  <p id="demoNote">Viaje de ejemplo con lugares reales, fechas inventadas y postales dibujadas en lugar de fotos. Toca una parada, aquí o en el mapa, para cambiar su nombre, fecha o lugar, añadirle fotos, unirla con otra o mover sus fotos. Las fotos hechas de camino se ponen en un trayecto.</p>
  <ol id="stops"></ol></div></section>
@@ -168,7 +168,7 @@ function dd(sel,icon){const b=E('button',{type:'button',className:'ddb'}),t=E('s
  b.onclick=()=>{if(ddo?.b===b){ddClose(true);return}ddClose();const p=E('div',{id:'ddp'});p.setAttribute('role','listbox');
   const add=o=>{const k=E('button',{type:'button',onclick(){const same=sel.value===o.value;ddClose(true);if(!same){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}))}}});const g=icon?.(o.value);if(g)k.innerHTML=g;k.append(E('span',{textContent:o.textContent}));k.setAttribute('role','option');k.setAttribute('aria-selected',o.value===sel.value);p.append(k)};
   for(const c of sel.children)if(c.tagName=='OPTGROUP'){p.append(E('h4',{textContent:c.label}));[...c.children].forEach(add)}else add(c);
-  (b.closest('dialog')||document.body).append(p);ddo={p,b,at:performance.now()};b.setAttribute('aria-expanded','true');const q=b.getBoundingClientRect(),dn=innerHeight-q.bottom-16,up=q.top-16,below=dn>=Math.min(p.scrollHeight+4,260)||dn>=up;p.style.minWidth=Math.min(q.width,innerWidth-24)+'px';p.style.maxWidth=(innerWidth-24)+'px';p.style.maxHeight=Math.max(120,Math.min(420,below?dn:up))+'px';
+  (b.closest('dialog')||document.body).append(p);ddo={p,b,at:performance.now()};b.setAttribute('aria-expanded','true');const q=b.getBoundingClientRect(),dn=innerHeight-q.bottom-16,up=q.top-16,below=dn>=Math.min(p.scrollHeight+4,260)||dn>=up;p.style.minWidth=Math.min(q.width,innerWidth-24)+'px';p.style.maxWidth=(innerWidth-24)+'px';p.style.maxHeight=Math.max(120,Math.min(560,below?dn:up))+'px';
   p.style.left=Math.max(12,Math.min(innerWidth-p.offsetWidth-12,q.left))+'px';if(below)p.style.top=q.bottom+6+'px';else p.style.top=q.top-6-p.offsetHeight+'px';const s=p.querySelector('[aria-selected=true]')||p.querySelector('button');s?.scrollIntoView({block:'nearest'});s?.focus({preventScroll:true})};
  return w}
 addEventListener('pointerdown',e=>{if(ddo&&!ddo.p.contains(e.target)&&!ddo.b.contains(e.target))ddClose()},true);addEventListener('resize',()=>ddClose());addEventListener('scroll',e=>{if(ddo&&performance.now()-ddo.at>300&&!ddo.p.contains(e.target))ddClose()},true);
@@ -217,7 +217,7 @@ const V={
  barco:{n:'barco',b:'M-26-9H27L18 3H-20ZM-17-19H12V-9H-17ZM-8-26H4V-19H-8ZM-6-33H0V-26H-6Z',w:'M-13-16H-9V-12H-13ZM-5-16H-1V-12H-5ZM3-16H7V-12H3Z',r:[]}};
 const veh=k=>{if(k=='avion')return'<svg class="veh" viewBox="-20 -17 40 34" aria-hidden="true"><path transform="rotate(-25)" d="M17 0Q14-3 8-3H3L-5-15H-9L-5-3L-11-2.6L-15-7H-18L-15.5 0L-18 7H-15L-11 2.6L-5 3L-9 15H-5L3 3H8Q14 3 17 0Z"/></svg>';const v=V[k];return`<svg class="veh" viewBox="-33 -42 66 46" aria-hidden="true"><path style="fill-rule:nonzero" d="${v.sb}"/>${(v.l||[]).map(([d,w])=>`<path style="fill:none;stroke:currentColor;stroke-width:${w};stroke-linecap:round;stroke-linejoin:round" d="${d}"/>`).join('')}<path class="cut" d="${v.sw}"/>${v.r.map(([x,q])=>`<circle class="cut" cx="${x}" cy="${1.5-q}" r="${q+1.8}"/><circle cx="${x}" cy="${1.5-q}" r="${q}"/>`).join('')}</svg>`};
 for(const k in V){V[k].sb=V[k].b;V[k].sw=V[k].w;V[k].b=new Path2D(V[k].b);V[k].w=new Path2D(V[k].w)}
-const LAND=['coche','suv','camioneta','furgoneta','moto','bici','bus','tren'];
+const LAND=['coche','suv','camioneta','furgoneta','moto','bici','bus','tren'],MAIN=[...LAND,'barco'];
 /* giro para que el morro apunte al rumbo a, sin poner el vehículo boca abajo */
 function tilt(a,left){let d=left?a-Math.PI:a;d=Math.atan2(Math.sin(d),Math.cos(d));return Math.max(-1.9,Math.min(1.9,d))}
 function vehicle(c,k,left){const v=V[k],W=r=>{for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q+r,0,7);c.fill()}};if(left)c.scale(-1,1);c.lineJoin='round';
@@ -340,14 +340,14 @@ const legSel=id=>legSets[id]?.[$(id).value||-1];
 $('mleg').onchange=()=>{$('mplace').hidden=!!legSel('mleg');need()};
 function list(){$('stops').replaceChildren(...stops.map((s,i)=>{const li=E('li');li.dataset.k=s.key;const same=fd(s.la)==fd(s.lb);
  const op=E('button',{className:'open',onclick(){openEdit(s)}},E('span',{className:'go',textContent:i+1}),E('span',{},E('b',{textContent:s.name}),E('small',{textContent:`${country(s.cc)}${s.cc?', ':''}${same?fd(s.la):fd(s.la)+' a '+fd(s.lb)}, ${(k=>k?k+(k==1?' foto':' fotos'):'sin fotos')(s.ph.filter(p=>!p.np).length)}`})));op.setAttribute('aria-label','Editar '+s.name);
- const r=E('div',{className:'row'});if(i){const m=E('select',{onchange(){mark();edit.modes[s.key]=m.value;route();list();thumbs();save()}},...[['avion','Llegué en avión'],...Object.keys(V).map(k=>[k,V[k].t||'Llegué en '+V[k].n])].map(o=>E('option',{value:o[0],textContent:o[1]})));m.value=segs[i-1].mode;const nm=m.selectedOptions[0].textContent;m.dataset.only='1';const hd=E('div');hd.append(m);const w=dd(m,k=>k=='avion'||V[k]?veh(k):''),bt=w.firstChild;bt.dataset.n=bt.title=nm;bt.setAttribute('aria-label','Transporte: '+nm);r.append(w)}
+ const r=E('div',{className:'row'});if(i){const m=E('select',{onchange(){mark();edit.modes[s.key]=m.value;route();list();thumbs();save()}},...[['avion','Llegué en avión'],...['barco',...Object.keys(V).filter(k=>k!='barco')].map(k=>[k,V[k].t||'Llegué en '+V[k].n])].map(o=>E('option',{value:o[0],textContent:o[1]})));m.value=segs[i-1].mode;const nm=m.selectedOptions[0].textContent;m.dataset.only='1';const hd=E('div');hd.append(m);const w=dd(m,k=>k=='avion'||V[k]?veh(k):''),bt=w.firstChild;bt.dataset.n=bt.title=nm;bt.setAttribute('aria-label','Transporte: '+nm);r.append(w)}
  r.append(ib(E('button',{onclick(){mark();edit.off[s.key]=1;build();hint('Parada quitada')}}),'trash','','Quitar parada'));
  const lg=segs[i-1];if(lg?.ph.length)r.append(ib(E('button',{onclick(){openEdit(legStop(segs[i-1]))}}),'photo',lg.ph.length,lg.ph.length==1?'1 foto del trayecto':lg.ph.length+' fotos del trayecto'));
  const twin=stops.slice(0,i).find(q=>q.name==s.name&&q.cc==s.cc);if(twin&&!(i==stops.length-1&&twin==stops[0]))r.append(ib(E('button',{onclick(){join(s,twin)}}),'link',fd(twin.la),`Unir con ${s.name} del ${fd(twin.la)}`));
  li.append(op,r);return li}));
  fillLegs('mleg',demo?[]:legsOf(),'En un lugar');$('mleg').onchange();
  saveUI();$('demoNote').hidden=!demo;$('ground').value=edit.ground||'coche'}
-$('ground').append(...LAND.map(k=>E('option',{value:k,textContent:V[k].n[0].toUpperCase()+V[k].n.slice(1)})));
+$('ground').append(...MAIN.map(k=>E('option',{value:k,textContent:V[k].n[0].toUpperCase()+V[k].n.slice(1)})));
 dd($('ground'),veh);
 $('ground').onchange=()=>{mark();edit.ground=$('ground').value;for(const g of segs)if(LAND.includes(g.mode))delete edit.modes[g.b.key],g.d>500&&(edit.modes[g.b.key]='tierra');route();list();thumbs();save()};
 const F=['t','lat','lon','place','man','k0','join','leg','nol','np','name','src','blob','img','view','pk'],mark=ps=>{undo.push({e:JSON.stringify(edit),sel,all:ps&&[...photos],old:ps&&ps.map(p=>[p,F.map(k=>p[k])])});$('undo').disabled=false};
@@ -641,7 +641,7 @@ function openTrip(j){if(!Array.isArray(j.photos)||!j.photos.length){cnote('Esa c
 async function useTrip(j){wait=null;$('imp').hidden=true;cnote('Abriendo el viaje…');const img=async x=>{if(typeof x!='string'||!/^[A-Za-z0-9+/=]+$/.test(x))return;const b=Uint8Array.from(atob(x),c=>c.charCodeAt(0));return new Blob([b],{type:'image/jpeg'})},L=[];
  try{for(const q of j.photos){if(!Number.isFinite(q.t)||!good(q.lat,q.lon))continue;L.push({t:q.t,lat:q.lat,lon:q.lon,name:str(q.name)||'foto',albums:Array.isArray(q.albums)?q.albums.filter(a=>typeof a=='string'):[],man:q.man?1:undefined,np:q.np?1:undefined,nol:q.nol?1:undefined,place:str(q.place,80),pk:str(q.pk,400),k0:str(q.k0,400),join:str(q.join,400),leg:q.leg&&str(q.leg.a,400)&&str(q.leg.b,400)?{a:q.leg.a,b:q.leg.b}:undefined,blob:await img(q.img)})}
   if(!L.length)throw 0;const e=j.edit||{},pick=(o,ok)=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^-?\d+(\.\d+)?$/.test(k)&&ok(v)));const P=[];for(const q of j.pending||[])P.push({t:Number.isFinite(q.t)?q.t:undefined,lt:Number.isFinite(q.lt)?q.lt:null,name:str(q.name)||'foto',blob:await img(q.img)});
-  play(false);photos=L.sort((a,b)=>a.t-b.t);pending=P.filter(p=>p.blob);demo=false;sel=str(j.sel)||'all';edit={names:pick(e.names,v=>typeof v=='string'),modes:pick(e.modes,v=>v=='avion'||v=='tierra'||Object.hasOwn(V,v)),off:pick(e.off,()=>true),ground:LAND.includes(e.ground)?e.ground:undefined};
+  play(false);photos=L.sort((a,b)=>a.t-b.t);pending=P.filter(p=>p.blob);demo=false;sel=str(j.sel)||'all';edit={names:pick(e.names,v=>typeof v=='string'),modes:pick(e.modes,v=>v=='avion'||v=='tierra'||Object.hasOwn(V,v)),off:pick(e.off,()=>true),ground:MAIN.includes(e.ground)?e.ground:undefined};
   undo=[];$('undo').disabled=true;(j.ui||[]).forEach((v,i)=>{const el=$(['rad','min','cam','speed','shape'][i]);if(el&&typeof v=='string')el.value=v});if(!$('rad').value)$('rad').value='auto';if(!$('min').value)$('min').value='1';paintBtns();$('demo').hidden=false;$('msg').hidden=true;t=0;options();build();tray();cnote('Viaje abierto. Se recuerda en este navegador.');$('map').scrollIntoView({block:'center'});if(!still)play(true)
  }catch{cnote('No se pudo leer esa copia. Comprueba que es un archivo mi-viaje.json.')}}
 $('impok').onclick=()=>wait&&useTrip(wait);$('impno').onclick=()=>{wait=null;$('imp').hidden=true;saveUI()};
