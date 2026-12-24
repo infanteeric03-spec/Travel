@@ -218,8 +218,8 @@ const V={
 const veh=k=>{if(k=='avion')return'<svg class="veh" viewBox="-20 -17 40 34" aria-hidden="true"><path transform="rotate(-25)" d="M17 0Q14-3 8-3H3L-5-15H-9L-5-3L-11-2.6L-15-7H-18L-15.5 0L-18 7H-15L-11 2.6L-5 3L-9 15H-5L3 3H8Q14 3 17 0Z"/></svg>';const v=V[k];return`<svg class="veh" viewBox="-33 -42 66 46" aria-hidden="true"><path style="fill-rule:nonzero" d="${v.sb}"/>${(v.l||[]).map(([d,w])=>`<path style="fill:none;stroke:currentColor;stroke-width:${w};stroke-linecap:round;stroke-linejoin:round" d="${d}"/>`).join('')}<path class="cut" d="${v.sw}"/>${v.r.map(([x,q])=>`<circle class="cut" cx="${x}" cy="${1.5-q}" r="${q+1.8}"/><circle cx="${x}" cy="${1.5-q}" r="${q}"/>`).join('')}</svg>`};
 for(const k in V){V[k].sb=V[k].b;V[k].sw=V[k].w;V[k].b=new Path2D(V[k].b);V[k].w=new Path2D(V[k].w)}
 const LAND=['coche','suv','camioneta','furgoneta','moto','bici','bus','tren'],MAIN=[...LAND,'barco'];
-/* giro para que el morro apunte al rumbo a, sin poner el vehículo boca abajo */
-function tilt(a,left){let d=left?a-Math.PI:a;d=Math.atan2(Math.sin(d),Math.cos(d));return Math.max(-1.9,Math.min(1.9,d))}
+/* inclina el morro hacia el rumbo a, como mucho 45 grados */
+function tilt(a,left){const d=left?a-Math.PI:a,v=Math.atan2(Math.sin(d),Math.abs(Math.cos(d))),M=Math.PI/4;return Math.max(-M,Math.min(M,v))}
 function vehicle(c,k,left){const v=V[k],W=r=>{for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q+r,0,7);c.fill()}};if(left)c.scale(-1,1);c.lineJoin='round';
  c.fillStyle=c.strokeStyle='#fff';c.lineCap='round';c.lineWidth=6;c.stroke(v.b);W(3);const G=(v.l||[]).map(([d,w])=>[v.lp??={},d,w]).map(([m,d,w])=>[m[d]??=new Path2D(d),w]);for(const[g,w]of G){c.lineWidth=w+6;c.stroke(g)}c.fillStyle=c.strokeStyle=col.red;c.fill(v.b);for(const[g,w]of G){c.lineWidth=w;c.stroke(g)}c.fillStyle='#fff';c.fill(v.w);c.fillStyle='#10333d';W(0);c.fillStyle='#fff';for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q*.4,0,7);c.fill()}}
 
