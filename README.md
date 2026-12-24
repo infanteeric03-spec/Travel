@@ -12,7 +12,7 @@ Mapa animado de viajes: convierte las fotos de un viaje en una ruta animada sobr
 - Opcionalmente, el vehículo sigue la carretera real entre paradas, con o sin calles de fondo.
 - Graba el resultado en video horizontal o vertical.
 
-**Privacidad:** las fotos, fechas y ubicaciones se procesan y se guardan solo en el navegador de cada persona. No se envían a ningún servidor. La página no carga nada de otros sitios, salvo que se elija ver los trayectos por carretera: entonces se envían las coordenadas aproximadas de las paradas al servicio de rutas de FOSSGIS, que las guarda en su registro, y, con las calles de fondo, OpenStreetMap recibe qué zonas se muestran. Las fotos nunca se envían.
+**Privacidad:** las fotos, fechas y ubicaciones se procesan y se guardan solo en el navegador de cada persona. No se envían a ningún servidor. La página no carga nada de otros sitios, salvo que se elija ver los trayectos por carretera: entonces se envían las coordenadas aproximadas de las paradas al servicio de rutas de FOSSGIS, que las guarda en su registro, y, con las calles de fondo, OpenStreetMap recibe qué zonas se muestran. Las fotos nunca se envían, salvo las que quien administra la web decida compartir con PIN, que se suben cifradas.
 
 ## Usarla
 
@@ -39,6 +39,12 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 ## Copias de viajes
 
 **Guardar** descarga `mi-viaje.json`, que contiene fotos en pequeño y ubicaciones. No lo subas a este repositorio; está excluido en `.gitignore`.
+
+## Compartir con enlace y PIN
+
+Quien administra la web puede compartir un viaje en modo solo lectura. Las fotos se cifran en el navegador (AES-GCM) con una clave que sale del enlace y del PIN; el servidor solo guarda datos que no puede leer. Hay límite de intentos y caducidad.
+
+El servicio está en `servicio/`: una función y tablas de Supabase. Solo pueden compartir los dispositivos activados con un código de un solo uso. Para desactivarlo, deja vacía la constante `SHARE` de `index.html`.
 
 ## Créditos
 
