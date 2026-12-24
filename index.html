@@ -207,19 +207,21 @@ function place(p){const x=mx(p.lon)*S,y=my(p.lat)*S;let cc='';
 const V={
  coche:{n:'coche',b:'M-21-4V-10Q-20-13-14-13.5L-8-20Q-7-21-5-21H4Q6-21 8-19.5L13-14L19-12.5Q22-11.5 22-8V-4Z',w:'M-10-14L-6-18.5H-1V-14ZM1-14V-18.5H4.5L9-14Z',r:[[-12,4.6],[12,4.6]]},
  suv:{n:'SUV',b:'M-21-5V-22Q-21-25-18-25H5Q7-25 8.5-23L13-16L20-15Q23-14.5 23-11V-5ZM-25-19H-21V-9H-25ZM-15-29H3V-27H-15Z',w:'M-18-16V-22H-11V-16ZM-9-16V-22H-2V-16ZM0-16V-22H5L9-16Z',r:[[-12,6],[13,6]]},
+ camioneta:{n:'camioneta',b:'M-26-6V-17H-4V-26Q-4-28-2-28H7Q9-28 10.5-26L15-18L23-17Q26-16.5 26-13V-6Z',w:'M-1-18V-25H6L10.5-18Z',r:[[-15,6],[16,6]]},
  furgoneta:{n:'furgoneta',b:'M-24-5V-27Q-24-30-21-30H8Q11-30 13-27L18-17L22-15Q25-14 25-10V-5Z',w:'M5-17V-26H9.5L14-17Z',r:[[-14,5],[15,5]]},
  moto:{n:'moto',b:'M-19-17L-5-17Q0-22 6-21L10-17L4-8H-6L-12-12ZM-8-17L-6-28L1-29L4-24L10-23V-20L2-21L-1-17ZM6-24L9-25L15-7L12-6ZM4-33A4.8 4.8 0 1 1-5.6-33A4.8 4.8 0 1 1 4-33Z',w:'M0-35H4.4V-32H0Z',r:[[-14,7],[14,7]]},
+ bici:{n:'bicicleta',b:'M9.2-36A4.2 4.2 0 1 1 .8-36A4.2 4.2 0 1 1 9.2-36Z',w:'',r:[],l:[['M-14-7L-6-19H7L0-7H-14M0-7L-7.5-22M14-7L6.5-23H10M-5.5-7A8.5 8.5 0 1 1-22.5-7A8.5 8.5 0 1 1-5.5-7ZM22.5-7A8.5 8.5 0 1 1 5.5-7A8.5 8.5 0 1 1 22.5-7Z',2.6],['M-7-24L1-31L8.5-24.5M-7-24L2-17.5L0-8',4.6]]},
  bus:{n:'autobús',b:'M-28-5V-28Q-28-31-25-31H25Q28-31 28-28V-5Z',w:'M-24-17V-26H-16V-17ZM-13-17V-26H-5V-17ZM-2-17V-26H6V-17ZM9-17V-26H17V-17ZM20-14V-26H26V-14Z',r:[[-16,5],[17,5]]},
  tren:{n:'tren',b:'M-32-4V-24Q-32-27-29-27H12Q25-27 32-11Q33-4 29-4Z',w:'M-28-15V-22H-19V-15ZM-16-15V-22H-7V-15ZM-4-15V-22H5V-15ZM12-15V-22Q19-21 23-15Z',r:[[-24,3.4],[-15,3.4],[13,3.4],[22,3.4]]},
  pie:{t:'Llegué a pie',b:'M4.5-34A4.5 4.5 0 1 1-4.5-34A4.5 4.5 0 1 1 4.5-34ZM-3-28H3L10-20L8-18L3-22V-14L9-1L5 0L0-10L-6 0L-10-1L-4-14V-22L-8-16L-10-18Z',w:'',r:[]},
  barco:{n:'barco',b:'M-26-9H27L18 3H-20ZM-17-19H12V-9H-17ZM-8-26H4V-19H-8ZM-6-33H0V-26H-6Z',w:'M-13-16H-9V-12H-13ZM-5-16H-1V-12H-5ZM3-16H7V-12H3Z',r:[]}};
-const veh=k=>{if(k=='avion')return'<svg class="veh" viewBox="-20 -17 40 34" aria-hidden="true"><path transform="rotate(-25)" d="M17 0Q14-3 8-3H3L-5-15H-9L-5-3L-11-2.6L-15-7H-18L-15.5 0L-18 7H-15L-11 2.6L-5 3L-9 15H-5L3 3H8Q14 3 17 0Z"/></svg>';const v=V[k];return`<svg class="veh" viewBox="-33 -40 66 44" aria-hidden="true"><path style="fill-rule:nonzero" d="${v.sb}"/><path class="cut" d="${v.sw}"/>${v.r.map(([x,q])=>`<circle class="cut" cx="${x}" cy="${1.5-q}" r="${q+1.8}"/><circle cx="${x}" cy="${1.5-q}" r="${q}"/>`).join('')}</svg>`};
+const veh=k=>{if(k=='avion')return'<svg class="veh" viewBox="-20 -17 40 34" aria-hidden="true"><path transform="rotate(-25)" d="M17 0Q14-3 8-3H3L-5-15H-9L-5-3L-11-2.6L-15-7H-18L-15.5 0L-18 7H-15L-11 2.6L-5 3L-9 15H-5L3 3H8Q14 3 17 0Z"/></svg>';const v=V[k];return`<svg class="veh" viewBox="-33 -42 66 46" aria-hidden="true"><path style="fill-rule:nonzero" d="${v.sb}"/>${(v.l||[]).map(([d,w])=>`<path style="fill:none;stroke:currentColor;stroke-width:${w};stroke-linecap:round;stroke-linejoin:round" d="${d}"/>`).join('')}<path class="cut" d="${v.sw}"/>${v.r.map(([x,q])=>`<circle class="cut" cx="${x}" cy="${1.5-q}" r="${q+1.8}"/><circle cx="${x}" cy="${1.5-q}" r="${q}"/>`).join('')}</svg>`};
 for(const k in V){V[k].sb=V[k].b;V[k].sw=V[k].w;V[k].b=new Path2D(V[k].b);V[k].w=new Path2D(V[k].w)}
-const LAND=['coche','suv','furgoneta','moto','bus','tren'];
+const LAND=['coche','suv','camioneta','furgoneta','moto','bici','bus','tren'];
 /* giro para que el morro apunte al rumbo a, sin poner el vehículo boca abajo */
 function tilt(a,left){let d=left?a-Math.PI:a;d=Math.atan2(Math.sin(d),Math.cos(d));return Math.max(-1.9,Math.min(1.9,d))}
 function vehicle(c,k,left){const v=V[k],W=r=>{for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q+r,0,7);c.fill()}};if(left)c.scale(-1,1);c.lineJoin='round';
- c.fillStyle=c.strokeStyle='#fff';c.lineWidth=6;c.stroke(v.b);W(3);c.fillStyle=col.red;c.fill(v.b);c.fillStyle='#fff';c.fill(v.w);c.fillStyle='#10333d';W(0);c.fillStyle='#fff';for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q*.4,0,7);c.fill()}}
+ c.fillStyle=c.strokeStyle='#fff';c.lineCap='round';c.lineWidth=6;c.stroke(v.b);W(3);const G=(v.l||[]).map(([d,w])=>[v.lp??={},d,w]).map(([m,d,w])=>[m[d]??=new Path2D(d),w]);for(const[g,w]of G){c.lineWidth=w+6;c.stroke(g)}c.fillStyle=c.strokeStyle=col.red;c.fill(v.b);for(const[g,w]of G){c.lineWidth=w;c.stroke(g)}c.fillStyle='#fff';c.fill(v.w);c.fillStyle='#10333d';W(0);c.fillStyle='#fff';for(const[x,q]of v.r){c.beginPath();c.arc(x,-q+1.5,q*.4,0,7);c.fill()}}
 
 /* ---------- datos ---------- */
 const DAY=864e5;let photos=[],demo=true,sel='all',edit={names:{},modes:{},off:{}},undo=[],stops=[],segs=[],T=1,total=0,t=0,playing=false,overview;
@@ -281,7 +283,7 @@ const kmt=v=>(v<20?Math.round(v*10)/10:Math.round(v)).toLocaleString('es')+' km'
 /* ---------- carreteras (solo en web propia) ----------
    Servicio de FOSSGIS: como máximo una petición por segundo; cada ruta se guarda para no repetirla. */
 const ROUTER='https://routing.openstreetmap.de/{p}/{a};{b}?overview=full&geometries=geojson',RC=new Map();let roads=false,rq=[],rbusy=false,rbad=0,rdone=0;
-const rkey=g=>{const f=g.d>5?3:4,c=s=>s.lon.toFixed(f)+','+s.lat.toFixed(f);return(g.mode=='pie'?'routed-foot/route/v1/foot':'routed-car/route/v1/driving')+'|'+c(g.a)+'|'+c(g.b)};
+const rkey=g=>{const f=g.d>5?3:4,c=s=>s.lon.toFixed(f)+','+s.lat.toFixed(f);return(g.mode=='pie'?'routed-foot/route/v1/foot':g.mode=='bici'?'routed-bike/route/v1/bike':'routed-car/route/v1/driving')+'|'+c(g.a)+'|'+c(g.b)};
 const byRoad=g=>g.mode=='pie'?g.d<40:LAND.includes(g.mode)&&g.mode!='tren'&&g.d<3000;
 /* simplifica la geometría (Douglas-Peucker) para que sea ligera */
 function slim(P,tol){const keep=new Uint8Array(P.length),st=[[0,P.length-1]];keep[0]=keep[P.length-1]=1;while(st.length){const[a,b]=st.pop();let m=0,k=0;const[x,y]=P[a],dx=P[b][0]-x,dy=P[b][1]-y,L=dx*dx+dy*dy;for(let i=a+1;i<b;i++){const t=L?cl(((P[i][0]-x)*dx+(P[i][1]-y)*dy)/L):0,e=Math.hypot(P[i][0]-x-t*dx,P[i][1]-y-t*dy);if(e>m){m=e;k=i}}if(m>tol){keep[k]=1;st.push([a,k],[k,b])}}return P.filter((_,i)=>keep[i])}
