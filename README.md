@@ -35,7 +35,7 @@ Para ponerla en línea con GitHub Pages: **Settings → Pages → Deploy from a 
 | `mundo.json` | Contornos de los países |
 | `detalle.csv` | Costas detalladas, para el zoom |
 | `ciudades.csv` | Nombres y coordenadas de ciudades |
-| `librerias/` | zip.js, exifr y la tipografía Overpass, con sus licencias |
+| `librerias/` | zip.js, exifr y las tipografías Overpass, Instrument Sans y Bricolage Grotesque, con sus licencias |
 
 ## Copias de viajes
 
