@@ -8,6 +8,7 @@ Mapa animado de viajes: convierte las fotos de un viaje en una ruta animada sobr
 - Agrupa las fotos en paradas, pone nombre a cada ciudad y dibuja el recorrido.
 - Permite corregir fechas, lugares y transporte, unir paradas y mover, añadir o eliminar fotos.
 - Admite fotos hechas durante un trayecto y lugares sin fotos.
+- Muestra todas las fotos de cada parada, a pantalla completa, con zoom y pase de diapositivas.
 - Opcionalmente, el vehículo sigue la carretera real entre paradas, con o sin calles de fondo.
 - Graba el resultado en video horizontal o vertical.
 
