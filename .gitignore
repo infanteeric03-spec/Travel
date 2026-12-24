@@ -1,0 +1,4 @@
+# copias de viajes: contienen fotos y ubicaciones personales
+mi-viaje*.json
+node_modules/
+.DS_Store
