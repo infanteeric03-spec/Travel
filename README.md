@@ -7,6 +7,7 @@ Mapa animado de viajes: convierte las fotos de un viaje en una ruta animada sobr
 - Lee la fecha y la ubicación de fotos sueltas, de un `.zip` o de una exportación de Google Takeout.
 - Agrupa las fotos en paradas, pone nombre a cada ciudad y dibuja el recorrido.
 - Permite corregir fechas, lugares y transporte, unir paradas y mover, añadir o eliminar fotos.
+- Crea paradas sobre la marcha con la ubicación actual del teléfono.
 - Admite fotos hechas durante un trayecto y lugares sin fotos.
 - Muestra todas las fotos de cada parada, a pantalla completa, con zoom y pase de diapositivas.
 - Opcionalmente, el vehículo sigue la carretera real entre paradas, con o sin calles de fondo.
